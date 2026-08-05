@@ -1,0 +1,25 @@
+VERSÃO NOVA — FELIPEMARTINS.SITE
+
+Esta pasta contém a nova versão do site com a mesma estrutura de arquivos
+utilizada pelo repositório atual.
+
+Arquivos da nova versão:
+
+index.html
+css/style.css
+js/script.js
+CNAME
+
+PUBLICAÇÃO
+
+1. Mantenha uma cópia do diretório antigo como backup.
+2. Substitua no repositório os arquivos index.html, css/style.css e js/script.js.
+3. Preserve o arquivo CNAME com o conteúdo: felipemartins.site
+4. As imagens e outros arquivos antigos podem permanecer no repositório. A nova
+   página não depende deles.
+5. Não envie a pasta node_modules ao GitHub.
+
+RESTAURAÇÃO
+
+Para voltar ao site anterior, restaure os arquivos index.html, css/style.css e
+js/script.js do diretório antigo.
