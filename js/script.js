@@ -1,6 +1,17 @@
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
+const intro = document.querySelector('.intro-overlay');
+
+if (intro) {
+  const finishIntro = () => {
+    if (intro.classList.contains('is-leaving')) return;
+    intro.classList.add('is-leaving');
+    window.setTimeout(() => intro.remove(), 600);
+  };
+  intro.querySelector('.intro-skip').addEventListener('click', finishIntro);
+  window.setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 2100);
+}
 
 menuButton.addEventListener('click', () => {
   const open = nav.classList.toggle('open');

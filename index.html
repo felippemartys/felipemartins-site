@@ -10,10 +10,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261213-1">
-  <link rel="stylesheet" href="css/cinematic.css?v=20261213-3">
-  <script src="js/script.js?v=20261213-3" defer></script>
+  <link rel="stylesheet" href="css/cinematic.css?v=20261213-4">
+  <script src="js/script.js?v=20261213-4" defer></script>
 </head>
 <body>
+  <div class="intro-overlay" aria-label="Apresentação FELMORA SOLUTIONS">
+    <button class="intro-skip" type="button">Pular abertura <span aria-hidden="true">↗</span></button>
+    <div class="intro-center">
+      <div class="intro-logo" role="img" aria-label="FELMORA"></div>
+      <span class="intro-solutions">S O L U T I O N S</span>
+      <div class="intro-line" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
   <header class="site-header">
     <a class="brand brand-logo" href="#inicio" aria-label="Felmora, início">
       <img src="assets/logo-felmora.png" alt="Felmora">
@@ -28,36 +36,7 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-glow"></div>
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span></span> Desenvolvedor de sistemas & soluções digitais</div>
-        <h1>Seu negócio merece um sistema que <em>trabalhe por você.</em></h1>
-        <p>Crio sites, plataformas e automações sob medida para transformar processos manuais em operações simples, rápidas e prontas para crescer.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://wa.me/5511957915455?text=Olá%20Felipe!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos criar algo juntos <span>↗</span></a>
-          <a class="button text-button" href="#solucoes">Conhecer soluções <span>↓</span></a>
-        </div>
-        <div class="trust-line"><div class="avatars"><i>FM</i><i>01</i><i>∞</i></div><span>Do diagnóstico à entrega, você fala direto com quem desenvolve.</span></div>
-      </div>
-
-      <div class="hero-visual reveal" aria-label="Conceito visual de sistemas conectados">
-        <div class="hero-interface" aria-hidden="true">
-          <div class="interface-top"><span class="interface-brand">F<span>●</span>M / SYSTEMS</span><span>VISÃO INTEGRADA</span><i></i></div>
-          <div class="interface-body">
-            <div class="interface-side"><b>FM</b><i></i><i></i><i></i></div>
-            <div class="interface-main"><small>PAINEL DE OPERAÇÕES</small><strong>Um lugar para ver o todo.</strong>
-              <div class="interface-stats"><span><i>01</i> Gestão</span><span><i>02</i> Integrações</span><span><i>03</i> Dados</span></div>
-              <div class="interface-chart"><span style="--h:30%"></span><span style="--h:48%"></span><span style="--h:38%"></span><span style="--h:68%"></span><span style="--h:56%"></span><span style="--h:82%"></span><span style="--h:74%"></span><span style="--h:95%"></span></div>
-              <div class="interface-feed"><i></i><span>Informação conectada</span><b>ATIVO</b></div>
-            </div>
-          </div>
-        </div>
-        <span class="hero-visual-caption">Conceito ilustrativo de interface</span>
-      </div>
-    </section>
-
-    <section class="scene-tour cinematic-tour" aria-label="Conheça a FELMORA">
+    <section class="scene-tour cinematic-tour" id="inicio" aria-label="Conheça a FELMORA">
       <div class="scene-sticky cinematic-sticky">
         <div class="cinematic-orbit" aria-hidden="true"></div>
         <div class="scene-heading cinematic-heading"><span class="kicker">Por dentro da solução</span><h2>Da ideia à operação.</h2><p>Role para abrir o notebook e conhecer a FELMORA.</p></div>
@@ -96,6 +75,35 @@
         <article class="scene-step" data-step="1"><span>02 / VISÃO GERAL</span><h3>O negócio aparece por inteiro.</h3><p>Indicadores, agenda e resultados organizados em uma única tela.</p></article>
         <article class="scene-step" data-step="2"><span>03 / COBRANÇAS</span><h3>O detalhe certo, na hora certa.</h3><p>Uma visão objetiva do mês e do que ainda precisa ser recebido.</p></article>
         <article class="scene-step" data-step="3"><span>04 / AUTOMAÇÃO</span><h3>O sistema acompanha o fluxo.</h3><p>Regras e mensagens conectadas ao vencimento, com acompanhamento claro.</p></article>
+      </div>
+    </section>
+
+    <section class="hero" id="apresentacao">
+      <div class="hero-glow"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span></span> Desenvolvedor de sistemas & soluções digitais</div>
+        <h1>Seu negócio merece um sistema que <em>trabalhe por você.</em></h1>
+        <p>Crio sites, plataformas e automações sob medida para transformar processos manuais em operações simples, rápidas e prontas para crescer.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://wa.me/5511957915455?text=Olá%20Felipe!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos criar algo juntos <span>↗</span></a>
+          <a class="button text-button" href="#solucoes">Conhecer soluções <span>↓</span></a>
+        </div>
+        <div class="trust-line"><div class="avatars"><i>FM</i><i>01</i><i>∞</i></div><span>Do diagnóstico à entrega, você fala direto com quem desenvolve.</span></div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Conceito visual de sistemas conectados">
+        <div class="hero-interface" aria-hidden="true">
+          <div class="interface-top"><span class="interface-brand">F<span>●</span>M / SYSTEMS</span><span>VISÃO INTEGRADA</span><i></i></div>
+          <div class="interface-body">
+            <div class="interface-side"><b>FM</b><i></i><i></i><i></i></div>
+            <div class="interface-main"><small>PAINEL DE OPERAÇÕES</small><strong>Um lugar para ver o todo.</strong>
+              <div class="interface-stats"><span><i>01</i> Gestão</span><span><i>02</i> Integrações</span><span><i>03</i> Dados</span></div>
+              <div class="interface-chart"><span style="--h:30%"></span><span style="--h:48%"></span><span style="--h:38%"></span><span style="--h:68%"></span><span style="--h:56%"></span><span style="--h:82%"></span><span style="--h:74%"></span><span style="--h:95%"></span></div>
+              <div class="interface-feed"><i></i><span>Informação conectada</span><b>ATIVO</b></div>
+            </div>
+          </div>
+        </div>
+        <span class="hero-visual-caption">Conceito ilustrativo de interface</span>
       </div>
     </section>
 

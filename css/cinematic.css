@@ -1,3 +1,51 @@
+.site-header { position: absolute; top: 0; left: 0; right: 0; width: 100%; }
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  transition: opacity .55s ease, visibility .55s ease;
+  animation: intro-auto-exit 2.7s forwards;
+}
+.intro-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(17,178,245,.07) 49%, transparent 63%);
+  transform: translateX(-80%);
+  animation: intro-sweep 2.1s ease-out both;
+}
+.intro-overlay.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; animation: none; }
+.intro-center { width: min(80vw, 650px); text-align: center; position: relative; animation: intro-rise 1.15s cubic-bezier(.18,.8,.2,1) both; }
+.intro-logo {
+  width: 100%;
+  aspect-ratio: 3.55;
+  background: url('../assets/logo-felmora.png') center / 118% auto no-repeat;
+  -webkit-mask-image: url('../assets/logo-felmora.png');
+  mask-image: url('../assets/logo-felmora.png');
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 118% auto;
+  mask-size: 118% auto;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: luminance;
+}
+.intro-solutions { display: block; margin-top: 10px; color: #83bedc; font: 700 clamp(10px,1.2vw,13px) 'Manrope',sans-serif; letter-spacing: .55em; text-indent: .55em; }
+.intro-line { width: min(46vw,240px); height: 1px; background: rgba(98,207,248,.16); margin: 30px auto 0; overflow: hidden; }
+.intro-line i { display: block; width: 42%; height: 100%; background: #45d5fa; box-shadow: 0 0 14px #45d5fa; animation: intro-line 1.8s ease-in-out infinite; }
+.intro-skip { position: absolute; right: 28px; top: 24px; z-index: 2; border: 1px solid rgba(137,213,245,.25); border-radius: 100px; padding: 9px 14px; background: rgba(15,34,48,.42); color: #cce5f0; font: 600 11px 'DM Sans',sans-serif; cursor: pointer; }
+.intro-skip:hover, .intro-skip:focus-visible { border-color: #57d8f5; color: #fff; }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(25px) scale(.94); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes intro-sweep { to { transform: translateX(80%); } }
+@keyframes intro-line { from { transform: translateX(-100%); } to { transform: translateX(360%); } }
+@keyframes intro-auto-exit { 0%,82% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
+
 .cinematic-tour {
   min-height: 380vh;
   background: #06101b;
@@ -7,7 +55,7 @@
 .cinematic-sticky {
   height: 100vh;
   min-height: 640px;
-  padding: 20px 24px 10px;
+  padding: 84px 24px 10px;
   align-items: center;
   justify-content: flex-start;
   background: radial-gradient(circle at 51% 58%, #073350 0, #081b2b 38%, #06101b 75%);
@@ -51,7 +99,7 @@
   position: relative;
   z-index: 2;
   flex: 0 0 auto;
-  width: min(80vw, 1000px);
+  width: min(72vw, 900px);
   aspect-ratio: 1672 / 940;
   margin-left: min(14vw, 170px);
   transform: scale(var(--scene-scale, 1));
@@ -183,13 +231,16 @@
 }
 
 @media (max-width: 900px) {
-  .cinematic-sticky { padding-top: 45px; }
+  .cinematic-sticky { padding-top: 86px; }
   .cinematic-frame { width: min(94vw, 850px); margin-left: 0; }
   .cinematic-bottom { margin-top: 8px; }
   .cinematic-steps .scene-step { padding-bottom: 5vh; }
 }
 
 @media (max-width: 620px) {
+  .intro-center { width: 92vw; }
+  .intro-solutions { margin-top: 5px; font-size: 9px; letter-spacing: .48em; text-indent: .48em; }
+  .intro-skip { top: 17px; right: 16px; }
   .cinematic-tour { min-height: 360svh; }
   .cinematic-sticky { height: 100svh; min-height: 0; padding: 12vh 10px 15px; }
   .cinematic-heading h2 { font-size: 35px; }
@@ -246,6 +297,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .intro-overlay::before, .intro-center, .intro-line i { animation: none; }
+  .intro-overlay { animation-duration: .35s; }
   .cinematic-closed { opacity: 0; }
   .cinematic-open, .cinematic-screen { opacity: 1; }
   .cinematic-frame { transform: none; }
