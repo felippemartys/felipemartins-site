@@ -1,0 +1,19 @@
+.brand-logo,
+.footer-logo {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.brand-logo img,
+.footer-logo img {
+  -webkit-mask-image: url('../assets/logo-felmora.png');
+  mask-image: url('../assets/logo-felmora.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: luminance;
+}
+
+.footer-logo img { filter: brightness(0) saturate(100%) invert(19%) sepia(35%) saturate(1229%) hue-rotate(162deg) brightness(88%) contrast(92%); }
