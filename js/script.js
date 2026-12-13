@@ -58,7 +58,6 @@ if (tour) {
     const rect = tour.getBoundingClientRect();
     const distance = Math.max(1, rect.height - window.innerHeight);
     const position = clamp(-rect.top / distance);
-    const mobile = window.matchMedia('(max-width: 620px)').matches;
     const open = reducedMotion.matches ? 1 : smoothstep(.02, .27, position);
     const zoom = reducedMotion.matches ? 0 : smoothstep(.24, .52, position);
     const screenOpacity = reducedMotion.matches ? 1 : smoothstep(.19, .34, position);
@@ -66,7 +65,8 @@ if (tour) {
 
     frameElement.style.setProperty('--scene-open', open.toFixed(3));
     frameElement.style.setProperty('--screen-opacity', screenOpacity.toFixed(3));
-    frameElement.style.setProperty('--scene-scale', (1 + zoom * (mobile ? .96 : 1.42)).toFixed(3));
+    const targetScale = Math.min(2.15, window.innerWidth * .95 / (frameElement.offsetWidth * .54));
+    frameElement.style.setProperty('--scene-scale', (1 + zoom * (targetScale - 1)).toFixed(3));
     frameElement.style.setProperty('--scene-exit', exit.toFixed(3));
     sticky.style.setProperty('--heading-hide', (reducedMotion.matches ? 0 : smoothstep(.11, .26, position)).toFixed(3));
     tour.style.setProperty('--copy-hide', (reducedMotion.matches ? 0 : smoothstep(.16, .29, position)).toFixed(3));

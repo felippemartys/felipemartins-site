@@ -114,6 +114,8 @@
   inset: 0;
   background-position: center;
   background-size: cover;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 52%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 52%, #000 70%, transparent 100%);
   pointer-events: none;
 }
 
@@ -225,9 +227,13 @@
 .cinematic-steps .scene-step p { max-width: 330px; }
 
 @media (min-width: 901px) {
-  .cinematic-sticky { align-items: center; padding-right: 24px; }
-  .cinematic-heading { align-self: center; }
+  .cinematic-sticky { align-items: center; justify-content: center; padding: 74px 0 0; }
+  .cinematic-heading { position: absolute; top: clamp(90px, 12vh, 135px); left: 0; right: 0; margin: 0; }
+  .cinematic-frame { width: min(96vw, 160vh); margin-left: 0; }
+  .cinematic-bottom { position: absolute; bottom: 20px; width: min(90vw, 1400px); margin: 0; }
   .cinematic-steps .scene-step { padding-left: max(28px, calc((100vw - 1180px)/2)); }
+  .scene-ready .cinematic-steps .scene-step { opacity: 0; }
+  .scene-ready .cinematic-steps .scene-step.is-active { opacity: 0; }
 }
 
 @media (max-width: 900px) {
