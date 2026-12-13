@@ -45,11 +45,12 @@ if (tour) {
   const panels = [...tour.querySelectorAll('[data-panel]')];
   const progress = [...tour.querySelectorAll('.scene-progress i')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileScene = window.matchMedia('(max-width: 620px)');
   let current = -1;
   let currentPanel = -1;
   let frame = 0;
   let siteReady = false;
-  let siteStart = window.innerHeight * 2.9;
+  let siteStart = window.innerHeight * (mobileScene.matches ? 3.4 : 2.9);
   let siteMax = 0;
   let lastSiteMode = false;
 
@@ -63,7 +64,7 @@ if (tour) {
     if (!siteReady) return;
     const inner = siteFrame.contentDocument;
     if (!inner) return;
-    siteStart = window.innerHeight * 2.9;
+    siteStart = window.innerHeight * (mobileScene.matches ? 3.4 : 2.9);
     siteMax = Math.max(0, Math.max(inner.documentElement.scrollHeight, inner.body.scrollHeight) - siteFrame.clientHeight);
     tour.style.height = `${Math.ceil(siteStart + siteMax + window.innerHeight)}px`;
     scheduleTourUpdate();
@@ -106,7 +107,9 @@ if (tour) {
     inner.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
       if (scrollToEmbedded(link.getAttribute('href'))) event.preventDefault();
     }));
-    new ResizeObserver(updateLayout).observe(inner.body);
+    const layoutObserver = new ResizeObserver(updateLayout);
+    layoutObserver.observe(inner.body);
+    layoutObserver.observe(siteFrame);
     updateLayout();
   }
 
@@ -121,8 +124,8 @@ if (tour) {
     const rect = tour.getBoundingClientRect();
     const stage = Math.max(0, -rect.top);
     const position = clamp(stage / siteStart);
-    const open = reducedMotion.matches ? 1 : smoothstep(.03, .32, position);
-    const zoom = reducedMotion.matches ? 0 : smoothstep(.30, .70, position);
+    const open = reducedMotion.matches ? 1 : smoothstep(.03, mobileScene.matches ? .55 : .32, position);
+    const zoom = reducedMotion.matches ? 0 : smoothstep(mobileScene.matches ? .25 : .30, mobileScene.matches ? .77 : .70, position);
     const screenOpacity = reducedMotion.matches ? 1 : smoothstep(.25, .48, position);
     const siteMode = siteReady && stage >= siteStart - 70;
 
