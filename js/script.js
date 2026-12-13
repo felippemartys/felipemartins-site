@@ -26,15 +26,49 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const tour = document.querySelector('.scene-tour');
 if (tour) {
-  const stage = tour.querySelector('.scene-stage');
+  const frameElement = tour.querySelector('.cinematic-frame');
+  const sticky = tour.querySelector('.cinematic-sticky');
   const steps = [...tour.querySelectorAll('.scene-step')];
   const panels = [...tour.querySelectorAll('[data-panel]')];
   const progress = [...tour.querySelectorAll('.scene-progress i')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
+  let currentPanel = -1;
   let frame = 0;
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const smoothstep = (start, end, value) => {
+    const t = clamp((value - start) / (end - start));
+    return t * t * (3 - 2 * t);
+  };
 
   function updateTour() {
     frame = 0;
+    const rect = tour.getBoundingClientRect();
+    const distance = Math.max(1, rect.height - window.innerHeight);
+    const position = clamp(-rect.top / distance);
+    const mobile = window.matchMedia('(max-width: 620px)').matches;
+    const open = reducedMotion.matches ? 1 : smoothstep(.02, .27, position);
+    const zoom = reducedMotion.matches ? 0 : smoothstep(.24, .52, position);
+    const screenOpacity = reducedMotion.matches ? 1 : smoothstep(.19, .34, position);
+    const exit = reducedMotion.matches ? 0 : smoothstep(.94, 1, position);
+
+    frameElement.style.setProperty('--scene-open', open.toFixed(3));
+    frameElement.style.setProperty('--screen-opacity', screenOpacity.toFixed(3));
+    frameElement.style.setProperty('--scene-scale', (1 + zoom * (mobile ? .96 : 1.42)).toFixed(3));
+    frameElement.style.setProperty('--scene-exit', exit.toFixed(3));
+    sticky.style.setProperty('--heading-hide', (reducedMotion.matches ? 0 : smoothstep(.11, .26, position)).toFixed(3));
+    tour.style.setProperty('--copy-hide', (reducedMotion.matches ? 0 : smoothstep(.16, .29, position)).toFixed(3));
+
+    const panelIndex = position < .57 ? 0 : position < .77 ? 1 : 2;
+    if (panelIndex !== currentPanel) {
+      currentPanel = panelIndex;
+      panels.forEach((panel, index) => {
+        panel.classList.toggle('is-active', index === panelIndex);
+        panel.setAttribute('aria-hidden', String(index !== panelIndex));
+      });
+    }
+
     const targetY = window.innerHeight * 0.58;
     let next = 0;
     let closest = Infinity;
@@ -45,9 +79,7 @@ if (tour) {
     });
     if (next === current) return;
     current = next;
-    stage.dataset.active = String(next);
     steps.forEach((step, index) => step.classList.toggle('is-active', index === next));
-    panels.forEach((panel, index) => panel.setAttribute('aria-hidden', String(index !== next)));
     progress.forEach((mark, index) => mark.classList.toggle('active', index === next));
   }
 
@@ -59,4 +91,5 @@ if (tour) {
   updateTour();
   window.addEventListener('scroll', scheduleTourUpdate, { passive: true });
   window.addEventListener('resize', scheduleTourUpdate);
+  reducedMotion.addEventListener('change', scheduleTourUpdate);
 }

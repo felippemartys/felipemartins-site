@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261213-1">
-  <script src="js/script.js?v=20261213-1" defer></script>
+  <link rel="stylesheet" href="css/cinematic.css?v=20261213-3">
+  <script src="js/script.js?v=20261213-3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -56,29 +57,45 @@
       </div>
     </section>
 
-    <section class="scene-tour" aria-label="Explore soluções digitais">
-      <div class="scene-sticky">
-        <div class="scene-heading"><span class="kicker">Sistemas que se conectam</span><h2>Da ideia à operação.</h2><p>Role a página para explorar o que pode fazer parte da sua solução.</p></div>
-        <div class="scene-stage" data-active="0" aria-live="polite">
-          <div class="scene-window scene-window-management" data-panel="0" aria-label="Conceito de painel de gestão">
-            <div class="scene-window-bar"><span>Gestão / Visão geral</span><i>● ● ●</i></div>
-            <div class="management-layout"><div class="management-sidebar"><b>FM</b><i></i><i></i><i></i></div><div class="management-content"><small>OPERAÇÃO EM UMA ÚNICA TELA</small><h3>Decisões com clareza.</h3><div class="management-cards"><span>Clientes<i></i><i></i></span><span>Processos<i></i><i></i></span><span>Resultados<i></i><i></i></span></div><div class="management-graph"><i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:59%"></i><i style="--h:85%"></i><i style="--h:77%"></i><i style="--h:94%"></i></div></div></div>
+    <section class="scene-tour cinematic-tour" aria-label="Conheça a FELMORA">
+      <div class="scene-sticky cinematic-sticky">
+        <div class="cinematic-orbit" aria-hidden="true"></div>
+        <div class="scene-heading cinematic-heading"><span class="kicker">Por dentro da solução</span><h2>Da ideia à operação.</h2><p>Role para abrir o notebook e conhecer a FELMORA.</p></div>
+        <div class="cinematic-frame">
+          <div class="cinematic-closed" aria-hidden="true"></div>
+          <div class="cinematic-open" aria-hidden="true"></div>
+          <div class="cinematic-screen" role="img" aria-label="Prévia ilustrativa da FELMORA: painel de gestão, cobranças e automações">
+            <div class="product-shell">
+              <div class="product-rail" aria-hidden="true"><div class="product-mark">F</div><span class="selected">▦</span><span>◫</span><span>◷</span><span>⌁</span><div class="rail-avatar">FM</div></div>
+              <div class="product-main">
+                <div class="product-topbar"><div><b>FELMORA</b><span> / CAPITAL</span></div><span class="product-live"><i></i> Operação conectada</span></div>
+                <div class="product-panel product-overview is-active" data-panel="0">
+                  <div class="product-title"><div><small>VISÃO GERAL</small><h3>Sua operação, em uma só visão.</h3></div><span>Dezembro 2026</span></div>
+                  <div class="product-kpis"><div><small>Previsto no mês</small><strong>R$ 24.800</strong><em>↗ 12,4%</em></div><div><small>Recebido</small><strong>R$ 18.450</strong><em>Em dia</em></div><div><small>A receber</small><strong>R$ 6.350</strong><em>Próximos vencimentos</em></div></div>
+                  <div class="product-overview-grid"><div class="product-chart-card"><div class="mini-card-head"><b>Movimento financeiro</b><span>Últimos meses</span></div><div class="product-bars"><i style="--h:40%"></i><i style="--h:57%"></i><i style="--h:46%"></i><i style="--h:71%"></i><i style="--h:63%"></i><i style="--h:86%"></i><i style="--h:78%"></i><i style="--h:96%"></i></div><div class="product-axis"><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div></div><div class="product-side-card"><div class="mini-card-head"><b>Hoje</b><span>Agenda</span></div><div class="product-day"><strong>13</strong><span>DEZ</span></div><p>Vencimentos e recebimentos em um só lugar.</p><div class="product-day-progress"><i></i></div></div></div>
+                </div>
+                <div class="product-panel product-collections" data-panel="1" aria-hidden="true">
+                  <div class="product-title"><div><small>COBRANÇAS</small><h3>O mês inteiro sob controle.</h3></div><span>Dezembro 2026</span></div>
+                  <div class="collections-summary"><div><small>Agenda do mês</small><strong>16 parcelas</strong></div><div><small>Recebidas</small><strong>11 parcelas</strong></div><div><small>Pendentes</small><strong>5 parcelas</strong></div></div>
+                  <div class="collections-list"><div class="collections-head"><span>Cliente</span><span>Vencimento</span><span>Valor</span><span>Situação</span></div><div><span><i>01</i> Cliente ilustrativo A</span><span>14 dez</span><b>R$ 350,00</b><em class="pending">Pendente</em></div><div><span><i>02</i> Cliente ilustrativo B</span><span>16 dez</span><b>R$ 480,00</b><em>Recebido</em></div><div><span><i>03</i> Cliente ilustrativo C</span><span>18 dez</span><b>R$ 210,00</b><em class="pending">Pendente</em></div></div>
+                </div>
+                <div class="product-panel product-automation" data-panel="2" aria-hidden="true">
+                  <div class="product-title"><div><small>AUTOMAÇÃO</small><h3>O fluxo acompanha o vencimento.</h3></div><span class="automation-status"><i></i> Ativo</span></div>
+                  <div class="automation-nodes"><div><i>◫</i><b>Contrato</b><small>Dados organizados</small></div><span class="flow-line"><i></i></span><div><i>◷</i><b>Vencimento</b><small>Regra configurada</small></div><span class="flow-line"><i></i></span><div><i>⌁</i><b>Mensagem</b><small>Envio programado</small></div></div>
+                  <div class="automation-log"><div class="mini-card-head"><b>Visibilidade de ponta a ponta</b><span>Prévia</span></div><p><i></i> Dados validados <span>Concluído</span></p><p><i></i> Regra de vencimento <span>Configurada</span></p><p><i></i> Acompanhamento <span>Disponível</span></p></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="scene-window scene-window-web" data-panel="1" aria-label="Conceito de experiência web responsiva">
-            <div class="scene-window-bar"><span>Experiência digital / Web</span><i>● ● ●</i></div>
-            <div class="web-layout"><div class="web-copy"><small>DESIGN QUE FUNCIONA EM TODAS AS TELAS</small><h3>Presença que impressiona.</h3><p>Uma experiência pensada para quem está no computador ou no celular.</p><span class="web-pill">Desktop + mobile</span></div><div class="web-phone"><div class="phone-camera"></div><div class="phone-orb"></div><i></i><i></i><i></i></div></div>
-          </div>
-          <div class="scene-window scene-window-automation" data-panel="2" aria-label="Conceito de fluxo automatizado">
-            <div class="scene-window-bar"><span>Automação / Fluxo</span><i>● ● ●</i></div>
-            <div class="automation-layout"><small>MENOS ETAPAS MANUAIS</small><h3>Ferramentas que conversam.</h3><div class="flow-track"><div><b>01</b><span>Entrada</span></div><i></i><div><b>02</b><span>Integração</span></div><i></i><div><b>03</b><span>Ação</span></div></div><p>Dados e processos no mesmo fluxo.</p></div>
-          </div>
+          <div class="cinematic-glint" aria-hidden="true"></div>
         </div>
-        <div class="scene-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="cinematic-bottom"><span>PRÉVIA ILUSTRATIVA · SEM DADOS REAIS</span><div class="scene-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>FELMORA / SISTEMAS</span></div>
       </div>
-      <div class="scene-steps">
-        <article class="scene-step" data-step="0"><span>01 / SISTEMAS</span><h3>Tenha uma visão clara do negócio.</h3><p>Clientes, processos e indicadores organizados em um painel feito para sua rotina.</p></article>
-        <article class="scene-step" data-step="1"><span>02 / EXPERIÊNCIA</span><h3>Uma presença digital memorável.</h3><p>Sites e plataformas com a mesma qualidade no desktop e no celular.</p></article>
-        <article class="scene-step" data-step="2"><span>03 / AUTOMAÇÃO</span><h3>Deixe o trabalho fluir.</h3><p>Integrações conectam etapas e reduzem tarefas repetitivas.</p></article>
+      <div class="scene-steps cinematic-steps">
+        <article class="scene-step" data-step="0"><span>01 / ABERTURA</span><h3>Uma experiência que começa antes do primeiro clique.</h3><p>O notebook se abre e revela uma operação feita para ser clara desde o início.</p></article>
+        <article class="scene-step" data-step="1"><span>02 / VISÃO GERAL</span><h3>O negócio aparece por inteiro.</h3><p>Indicadores, agenda e resultados organizados em uma única tela.</p></article>
+        <article class="scene-step" data-step="2"><span>03 / COBRANÇAS</span><h3>O detalhe certo, na hora certa.</h3><p>Uma visão objetiva do mês e do que ainda precisa ser recebido.</p></article>
+        <article class="scene-step" data-step="3"><span>04 / AUTOMAÇÃO</span><h3>O sistema acompanha o fluxo.</h3><p>Regras e mensagens conectadas ao vencimento, com acompanhamento claro.</p></article>
       </div>
     </section>
 
