@@ -129,8 +129,24 @@
   opacity: var(--scene-open, 0);
 }
 
+.cinematic-mist {
+  position: absolute;
+  inset: -7%;
+  z-index: 1;
+  background: url('../assets/macbook-closed.png') center 20% / cover no-repeat;
+  opacity: .17;
+  filter: blur(24px) saturate(1.25);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 26%, transparent 58%);
+  mask-image: linear-gradient(to bottom, #000 0 26%, transparent 58%);
+  transform: translate3d(var(--mist-x, -40px), var(--mist-y, 15px), 0) scale(1.1);
+  pointer-events: none;
+  will-change: transform;
+}
+
 .cinematic-screen {
   position: absolute;
+  z-index: 2;
   left: 23%;
   top: 12.4%;
   width: 54%;
@@ -227,9 +243,10 @@
 .cinematic-steps .scene-step p { max-width: 330px; }
 
 @media (min-width: 901px) {
-  .cinematic-sticky { align-items: center; justify-content: center; padding: 74px 0 0; }
+  .cinematic-sticky { align-items: center; justify-content: center; padding: 0; }
   .cinematic-heading { position: absolute; top: clamp(90px, 12vh, 135px); left: 0; right: 0; margin: 0; }
-  .cinematic-frame { width: min(96vw, 160vh); margin-left: 0; }
+  .cinematic-frame { width: max(100vw, 178vh); margin-left: 0; }
+  .cinematic-closed, .cinematic-open { -webkit-mask-image: none; mask-image: none; }
   .cinematic-bottom { position: absolute; bottom: 20px; width: min(90vw, 1400px); margin: 0; }
   .cinematic-steps .scene-step { padding-left: max(28px, calc((100vw - 1180px)/2)); }
   .scene-ready .cinematic-steps .scene-step { opacity: 0; }
@@ -237,8 +254,9 @@
 }
 
 @media (max-width: 900px) {
-  .cinematic-sticky { padding-top: 86px; }
+  .cinematic-sticky { padding-top: 86px; background: #06101b url('../assets/macbook-closed.png') center top / auto 180vh no-repeat; }
   .cinematic-frame { width: min(94vw, 850px); margin-left: 0; }
+  .cinematic-closed, .cinematic-open { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14% 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14% 86%, transparent); }
   .cinematic-bottom { margin-top: 8px; }
   .cinematic-steps .scene-step { padding-bottom: 5vh; }
 }
@@ -305,6 +323,7 @@
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay::before, .intro-center, .intro-line i { animation: none; }
   .intro-overlay { animation-duration: .35s; }
+  .cinematic-mist { display: none; }
   .cinematic-closed { opacity: 0; }
   .cinematic-open, .cinematic-screen { opacity: 1; }
   .cinematic-frame { transform: none; }

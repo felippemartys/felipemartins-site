@@ -68,6 +68,8 @@ if (tour) {
     const targetScale = Math.min(2.15, window.innerWidth * .95 / (frameElement.offsetWidth * .54));
     frameElement.style.setProperty('--scene-scale', (1 + zoom * (targetScale - 1)).toFixed(3));
     frameElement.style.setProperty('--scene-exit', exit.toFixed(3));
+    frameElement.style.setProperty('--mist-x', `${Math.round(-45 + position * 110)}px`);
+    frameElement.style.setProperty('--mist-y', `${Math.round(20 - position * 80)}px`);
     sticky.style.setProperty('--heading-hide', (reducedMotion.matches ? 0 : smoothstep(.11, .26, position)).toFixed(3));
     tour.style.setProperty('--copy-hide', (reducedMotion.matches ? 0 : smoothstep(.16, .29, position)).toFixed(3));
 
